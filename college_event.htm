@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Level Technical Fest - TechNova</title>
+    <style>
+        /* ==========================================================
+           CSS Reset & Basic Styling 
+           - Implements position: static implicitly, but defining it 
+             on body for demonstration purposes.
+           ========================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            position: static; /* REQUIREMENT: position: static */
+        }
+
+        /* ==========================================================
+           1. Sticky Navigation Bar 
+           - REQUIREMENT: position: sticky
+           - REQUIREMENT: z-index (Layering)
+           - REQUIREMENT: top offset
+           ========================================================== */
+        nav {
+            position: sticky; /* Keeps navbar visible while scrolling */
+            top: 0; /* Sticky position offset */
+            background-color: #1a252c;
+            color: #fff;
+            padding: 15px 30px;
+            z-index: 1000; /* Stays above all other scrolled content */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h1 { font-size: 24px; letter-spacing: 1px; }
+        nav ul { list-style: none; }
+        nav ul li { display: inline; margin-left: 20px; }
+        nav ul li a { color: #fff; text-decoration: none; font-weight: 500; }
+
+        /* ==========================================================
+           2. Hero Section
+           - REQUIREMENT: position: relative (container)
+           - REQUIREMENT: position: absolute (text)
+           - REQUIREMENT: z-index (text above image)
+           - REQUIREMENT: left, top offsets & center alignment
+           ========================================================== */
+        .hero {
+            position: relative; /* Context for absolute children */
+            width: 100%;
+            height: 400px;
+            background-image: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-overlay {
+            position: absolute; /* Relative to .hero */
+            top: 0; left: 0; right: 0; bottom: 0; /* Offsets covering the container */
+            background-color: rgba(0, 0, 0, 0.5); /* Overlay to make text readable */
+            z-index: 1; /* Layer 1: Below the text but above the image */
+        }
+
+        .hero-text {
+            position: absolute; /* Positions text freely within hero */
+            top: 50%; /* Offset */
+            left: 50%; /* Offset */
+            transform: translate(-50%, -50%); /* Centers the absolute element perfectly */
+            text-align: center;
+            color: #fff;
+            width: 80%;
+            z-index: 2; /* Layer 2: Ensures text is above overlay */
+        }
+
+        .hero-text h2 { font-size: 48px; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); }
+        .hero-text p { font-size: 20px; }
+
+        /* ==========================================================
+           3. About Section
+           - REQUIREMENT: Float Property (float: left)
+           ========================================================== */
+        .about-section {
+            padding: 50px 10%;
+            background-color: #fff;
+            overflow: hidden; /* Clears the float so parent contains floated children */
+        }
+
+        .about-section h2 { text-align: center; margin-bottom: 30px; color: #1a252c; }
+
+        .about-img {
+            float: left; /* Image floated left, text wraps on the right */
+            width: 300px;
+            height: auto;
+            margin-right: 20px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .about-text {
+            line-height: 1.6;
+            font-size: 16px;
+            color: #555;
+            text-align: justify;
+        }
+
+        /* ==========================================================
+           4. Speakers Section
+           - REQUIREMENT: Center Alignment (Flexbox + margin: auto)
+           ========================================================== */
+        .speakers-section {
+            padding: 50px 10%;
+            background-color: #f4f7f6;
+        }
+
+        .speakers-section h2 { text-align: center; margin-bottom: 30px; }
+
+        .speaker-cards {
+            display: flex; /* Flexbox for horizontal alignment */
+            justify-content: center; /* Horizontally centers the items */
+            gap: 20px; /* Space between cards */
+            flex-wrap: wrap; 
+        }
+
+        .card {
+            background-color: #fff;
+            width: 250px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+            margin: auto; /* Fallback/Alternative center alignment approach */
+        }
+
+        .card img {
+            width: 100px; height: 100px; border-radius: 50%;
+            margin-bottom: 15px; object-fit: cover;
+        }
+
+        /* ==========================================================
+           5. Registration Panel
+           - REQUIREMENT: Overflow handling
+           ========================================================== */
+        .registration-panel {
+            padding: 50px 10%;
+            background-color: #fff;
+        }
+
+        .registration-panel h2 { text-align: center; margin-bottom: 20px; }
+
+        .guidelines-box {
+            width: 80%;
+            height: 150px; /* Fixed height to force overflow when text is long */
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            background-color: #fafafa;
+            overflow-y: auto; /* Adds vertical scrollbar ONLY when content overflows */
+            overflow-x: hidden; /* Demonstrates horizontal overflow handling */
+            border-radius: 5px;
+            line-height: 1.5;
+        }
+
+        /* ==========================================================
+           6. Transparent Announcement Box
+           - REQUIREMENT: Opacity / RGBA background
+           ========================================================== */
+        .announcement-section {
+            padding: 60px 10%;
+            background-image: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-attachment: fixed;
+            background-position: center; background-size: cover;
+        }
+
+        .transparent-box {
+            /* Semi-transparent background using RGBA instead of opacity property 
+               so the text inside remains fully opaque and readable! 
+               Alpha channel = 0.85 */
+            background: rgba(255, 255, 255, 0.85); 
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .transparent-box h3 { color: #d32f2f; margin-bottom: 15px; font-size: 28px; }
+        .transparent-box p { font-size: 18px; font-weight: 500; color: #333; }
+
+        /* ==========================================================
+           7. Floating Contact Button
+           - REQUIREMENT: position: fixed
+           - REQUIREMENT: bottom, right offsets
+           ========================================================== */
+        .floating-btn {
+            position: fixed; /* Stays fixed relative to viewport, ignoring scrolling */
+            bottom: 30px;    /* Offset from bottom */
+            right: 30px;     /* Offset from right */
+            background-color: #e91e63;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 5000; /* Extremely high z-index to stay above EVERYTHING */
+            transition: background-color 0.3s ease;
+        }
+
+        .floating-btn:hover { background-color: #c2185b; }
+
+        footer { text-align: center; padding: 20px; background-color: #1a252c; color: #fff; }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Navigation Bar (Sticky + Z-Index) -->
+    <nav>
+        <h1>TechNova 2026</h1>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#speakers">Speakers</a></li>
+            <li><a href="#register">Register</a></li>
+        </ul>
+    </nav>
+
+    <!-- 2. Hero Section (Absolute Position + Z-Index) -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-text">
+            <h2>National Level Technical Fest</h2>
+            <p>Innovate. Integrate. Inspire.</p>
+        </div>
+    </section>
+
+    <!-- 3. About Section (Float Left Image + Text wrapping) -->
+    <section id="about" class="about-section">
+        <h2>About TechNova</h2>
+        <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Students collaborating" class="about-img">
+        <p class="about-text">
+            Welcome to TechNova 2026, the premier National Level Technical Fest organized by our college. 
+            This event brings together the brightest minds from across the country to showcase their technical prowess, 
+            participate in intensive hackathons, and learn from industry leaders. TechNova is not just a fest; 
+            it's an ecosystem of innovation where ideas meet execution. Our various competitions are designed 
+            to challenge constraints and push the boundaries of modern technology. Join us for a 3-day marathon 
+            of coding, robotics, paper presentations, and tech talks. Whether you are a beginner looking to explore 
+            the vast world of technology or a seasoned expert ready to compete, TechNova has something for everyone.
+            Don't miss out on the opportunity to network with peers, mentors, and top tech companies. Building an 
+            environment for future engineers is our ultimate priority. We wait for your presence at the national fest.
+        </p>
+    </section>
+
+    <!-- 4. Speakers Section (Center Alignment + Flexbox) -->
+    <section id="speakers" class="speakers-section">
+        <h2>Keynote Speakers</h2>
+        <div class="speaker-cards">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Speaker 1">
+                <h3>John Doe</h3>
+                <p>AI Researcher</p>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Speaker 2">
+                <h3>Jane Smith</h3>
+                <p>Cloud Architect</p>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Speaker 3">
+                <h3>Alan Turing</h3>
+                <p>Cybersecurity Lead</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Registration Panel (Overflow Auto) -->
+    <section id="register" class="registration-panel">
+        <h2>Registration Guidelines</h2>
+        <div class="guidelines-box">
+            <strong>Please read the following rules carefully before registering:</strong><br><br>
+            1. All participants must carry a valid college ID card.<br>
+            2. Registration fee is non-refundable.<br>
+            3. On-spot registration is available for select events only.<br>
+            4. Hardware constraints for robotics must be strictly followed.<br>
+            5. Teams can consist of members from different colleges.<br>
+            6. Accommodation will be provided on a first-come, first-serve basis.<br>
+            7. The organizing committee reserves the right to cancel or modify any event.<br>
+            8. Misconduct during the fest will lead to immediate disqualification.<br>
+            9. Ensure your project source code is uploaded to the portal 24 hours prior to the event.<br>
+            10. For any technical difficulties during registration, please contact the support team immediately.
+        </div>
+    </section>
+
+    <!-- 6. Transparent Announcement Box (RGBA layout design) -->
+    <section class="announcement-section">
+        <div class="transparent-box">
+            <h3>Special Announcement</h3>
+            <p>Early bird registrations close in 3 days! Register now to avail a 20% discount on all premium hackathons and workshops.</p>
+        </div>
+    </section>
+
+    <!-- 7. Floating Contact Button (Position Fixed) -->
+    <a href="#contact" class="floating-btn">Contact Us</a>
+
+    <footer>
+        <p>&copy; 2026 TechNova College. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
